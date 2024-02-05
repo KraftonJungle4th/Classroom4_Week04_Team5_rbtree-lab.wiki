@@ -11,6 +11,24 @@
 - **리프 노드**: 자식이 없는 노드
 - **서브트리**: 어떤 노드를 루트로 하는 모든 노드의 집합
 
+# 예시 모양
+
+```
+         1
+       /   \
+      2     3
+     / \   / \
+    4   5 6   7
+   /|  / \   / \
+  8 9 10 11 12 13
+ / \       / \   \
+14 15     16 17  18
+         /
+        19
+       /
+      20
+```
+
 # 예시 코드
 
 - C언어로 작성된 아래 예시는 이진 트리의 기본적인 구조에 노드를 추가하는 기능을 포함
@@ -19,67 +37,74 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// 이진 트리 노드 구조체 정의
-struct Node {
+typedef struct Node {
     int data;
     struct Node *left;
     struct Node *right;
-};
+} Node;
 
-// 새 노드 생성 함수
-struct Node* createNode(int data) {
-    struct Node *newNode = (struct Node*)malloc(sizeof(struct Node));
+// 노드 생성 함수
+Node* createNode(int data) {
+    Node* newNode = (Node*)malloc(sizeof(Node));
     newNode->data = data;
     newNode->left = NULL;
     newNode->right = NULL;
     return newNode;
 }
 
-// 이진 트리에 노드를 삽입하는 함수
-struct Node* insertNode(struct Node *node, int data) {
-    // 현재 노드가 NULL이라면 새 노드를 여기에 할당
-    if (node == NULL) return createNode(data);
+// 이진 트리 생성 함수
+Node* createBinaryTree() {
+    Node* root = createNode(1);
 
-    // 삽입할 데이터가 현재 노드의 데이터보다 작으면 왼쪽에, 크면 오른쪽에 삽입
-    if (data < node->data)
-        node->left = insertNode(node->left, data);
-    else if (data > node->data)
-        node->right = insertNode(node->right, data);
+    root->left = createNode(2);
+    root->right = createNode(3);
 
-    // 변경된 루트 포인터 반환
-    return node;
+    root->left->left = createNode(4);
+    root->left->right = createNode(5);
+    root->right->left = createNode(6);
+    root->right->right = createNode(7);
+
+    root->left->left->left = createNode(8);
+    root->left->left->right = createNode(9);
+    root->left->right->left = createNode(10);
+    root->left->right->right = createNode(11);
+    root->right->right->left = createNode(12);
+    root->right->right->right = createNode(13);
+
+    root->left->left->left->left = createNode(14);
+    root->left->left->left->right = createNode(15);
+
+    root->right->right->left->left = createNode(16);
+    root->right->right->left->right = createNode(17);
+    root->right->right->left->right->left = createNode(18);
+
+    root->right->right->left->left->left = createNode(19);
+    root->right->right->left->left->left->left = createNode(20);
+
+    return root;
 }
 
-// 이진 트리를 중위 순회하며 출력하는 함수
-void inorderTraversal(struct Node *root) {
-    if (root != NULL) {
-        inorderTraversal(root->left);
-        printf("%d ", root->data);
-        inorderTraversal(root->right);
-    }
+// 전위 순회 함수
+void preorderTraversal(Node* node) {
+    if (node == NULL) return;
+    printf("%d ", node->data);
+    preorderTraversal(node->left);
+    preorderTraversal(node->right);
 }
 
-// 메인 함수
 int main() {
-    struct Node *root = NULL;
-    root = insertNode(root, 5);
-    root = insertNode(root, 3);
-    root = insertNode(root, 7);
-    root = insertNode(root, 2);
-    root = insertNode(root, 4);
-    root = insertNode(root, 6);
-    root = insertNode(root, 8);
-
-    printf("중위 순회 결과: ");
-    inorderTraversal(root);
-
+    Node* root = createBinaryTree();
+    printf("Preorder Traversal: ");
+    preorderTraversal(root);
+    printf("\n");
     return 0;
 }
 ```
 
 # 출력 결과
+
 ```
-중위 순회 결과: 2 3 4 5 6 7 8 
+Preorder Traversal: 1 2 4 8 14 15 9 5 10 11 3 6 12 16 19 20 17 18 13 7 
 ```
 
 # 코드 분석
