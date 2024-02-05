@@ -37,35 +37,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// 노드 구조체 정의
 typedef struct Node {
-    int data;
-    struct Node *left;
-    struct Node *right;
+    int data;               // 노드에 저장될 데이터
+    struct Node *left;      // 왼쪽 자식 노드를 가리키는 포인터
+    struct Node *right;     // 오른쪽 자식 노드를 가리키는 포인터
 } Node;
 
-// 노드 생성 함수
+// 새 노드 생성 함수
 Node* createNode(int data) {
-    Node* newNode = (Node*)malloc(sizeof(Node));
-    newNode->data = data;
-    newNode->left = NULL;
-    newNode->right = NULL;
-    return newNode;
+    Node* newNode = (Node*)malloc(sizeof(Node)); // 새 노드 메모리 할당
+    newNode->data = data; // 데이터 할당
+    newNode->left = NULL; // 왼쪽 자식 초기화
+    newNode->right = NULL; // 오른쪽 자식 초기화
+    return newNode; // 새로 생성된 노드 반환
 }
 
 // 이진 트리 생성 함수
 Node* createBinaryTree() {
+    // 트리의 루트 노드 생성 (트리의 시작점)
     Node* root = createNode(1);
 
+    // 루트 노드의 왼쪽과 오른쪽 자식 노드 생성
     root->left = createNode(2);
     root->right = createNode(3);
 
+    // 더 많은 노드를 추가하여 트리를 확장
     root->left->left = createNode(4);
     root->left->right = createNode(5);
     root->right->left = createNode(6);
     root->right->right = createNode(7);
 
+    // 더 깊은 레벨의 노드 추가
+    // 이 과정을 반복하여 트리를 완성
     root->left->left->left = createNode(8);
     root->left->left->right = createNode(9);
+
+    // 이하 반복
     root->left->right->left = createNode(10);
     root->left->right->right = createNode(11);
     root->right->right->left = createNode(12);
@@ -81,21 +89,21 @@ Node* createBinaryTree() {
     root->right->right->left->left->left = createNode(19);
     root->right->right->left->left->left->left = createNode(20);
 
-    return root;
+    return root; // 완성된 트리의 루트 노드 반환
 }
 
 // 전위 순회 함수
 void preorderTraversal(Node* node) {
-    if (node == NULL) return;
-    printf("%d ", node->data);
-    preorderTraversal(node->left);
-    preorderTraversal(node->right);
+    if (node == NULL) return; // 더 이상 탐색할 노드가 없으면 함수 종료
+    printf("%d ", node->data); // 노드의 데이터 출력
+    preorderTraversal(node->left); // 왼쪽 자식으로 재귀 호출
+    preorderTraversal(node->right); // 오른쪽 자식으로 재귀 호출
 }
 
 int main() {
-    Node* root = createBinaryTree();
+    Node* root = createBinaryTree(); // 이진 트리 생성
     printf("Preorder Traversal: ");
-    preorderTraversal(root);
+    preorderTraversal(root); // 전위 순회 실행
     printf("\n");
     return 0;
 }
