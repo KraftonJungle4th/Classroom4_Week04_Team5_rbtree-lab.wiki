@@ -6,7 +6,37 @@
 # 공부 키워드
 이번 주차에서 다룰 공부 키워드는 아래와 같습니다.
 
-
+* 파이썬과 다른 C언어 특성들 (키워드)
+  * 선언(declaration)과 정의(definition)의 개념 (.h파일, .c파일)
+  * 전방 선언(forward declaration)
+  * static, extern의 개념
+  * enum, union 개념
+  * 컴파일과 링크를 통해 실행 파일이 만들어지는 과정 (간략하게 개념만 정리)
+  * 가변인자 (va_start, va_end)
+  * 전처리 명령어(#define, #include, #typedef 등등)
+  * list iteration (C++ STL의 개념인데, Pintos에도 유사하게 쓰이고 있음)
+  * bit 연산자
+* 가상화
+* GCC (GNU Compiler Collection)
+* 레드 블랙 트리의 삽입/삭제
+  * 균형 이진 탐색 트리
+  * 이진 탐색 트리
+* 포인터
+  * 배열의 개념 (배열도 포인터와 유사한 개념으로 이해)
+  * 포인터의 연산
+  * Call By Value, Call By Reference의 개념
+  * 메모리 누수
+  * 동적 메모리 할당
+  * malloc, calloc, realloc, free
+  * 예시 코드
+   ```
+   void** ptr = 0x00000000FFFF8392; // 예시로 든 값
+   char* name = (char*) *ptr;
+   printf("%s", name);
+   void** ptr2 = 0x00000000FFFF3821; // 예시로 든 값
+   int64_t* number = (int64_t*) *ptr2;
+   printf("%llx", *number);
+   ```
 
 # 목차
 이 위키에는 다음 페이지가 포함됩니다:
